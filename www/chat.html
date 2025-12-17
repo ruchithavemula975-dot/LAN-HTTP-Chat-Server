@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LAN Chat Room</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        h2 {
+            text-align: center;
+            color: #0078D7;
+        }
+        .msg {
+            background: #e9f1ff;
+            padding: 8px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+        button {
+            background: red;
+            color: white;
+            border: none;
+            padding: 2px 6px;
+            cursor: pointer;
+        }
+        input {
+            width: 80%;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>LAN Chat Room 💬</h2>
+    <div id="chat"></div>
+
+    <form action="/send" method="POST">
+        <input type="text" name="msg" placeholder="Type message..." required>
+        <button type="submit">Send</button>
+    </form>
+
+    <br>
+    <a href="/clear">Clear Chat</a>
+</div>
+
+<script>
+function loadMessages() {
+    fetch('/messages')
+        .then(res => res.json())
+        .then(data => {
+            let chat = document.getElementById("chat");
+            chat.innerHTML = "";
+            data.forEach((msg, i) => {
+                chat.innerHTML += `
+                <div class="msg">
+                    ${msg}
+                    <a href="/delete?i=${i}"><button>X</button></a>
+                </div>`;
+            });
+        });
+}
+setInterval(loadMessages, 2000);
+loadMessages();
+</script>
+
+</body>
+</html>
